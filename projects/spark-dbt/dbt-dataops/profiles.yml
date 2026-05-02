@@ -22,12 +22,12 @@ dataops:
       authentication: cli
       method: livy
       livy_mode: fabric
-      session_id_file: /workspaces/spark-sandbox/projects/spark-dbt/livy-session-id.txt
+      session_id_file: /workspaces/spark-sandbox-1/projects/spark-dbt/livy-session-id.txt
       connect_retries: 25
       connect_timeout: 10
       endpoint: https://api.fabric.microsoft.com/v1
-      workspaceid: 3ea60ae5-e979-4d31-a317-66491ab497fb
-      lakehouseid: 091ca1a7-9243-4453-8199-8d0663598107
+      workspaceid: d8c8474a-83fe-4b58-87ed-38968c20724e
+      lakehouseid: fcf4d7cb-9551-4d58-85ff-6e936473e97a
       lakehouse: dbt_dataops_dwh
       schema: dbt_dataops_dwh
       threads: 12
@@ -47,8 +47,8 @@ dataops:
       connect_retries: 1
       connect_timeout: 60
       endpoint: https://api.fabric.microsoft.com/v1
-      workspaceid: 3ea60ae5-e979-4d31-a317-66491ab497fb
-      lakehouseid: 091ca1a7-9243-4453-8199-8d0663598107
+      workspaceid: d8c8474a-83fe-4b58-87ed-38968c20724e
+      lakehouseid: fcf4d7cb-9551-4d58-85ff-6e936473e97a
       lakehouse: dbt_dataops_dwh
       schema: dbt_dataops_dwh
       threads: 12

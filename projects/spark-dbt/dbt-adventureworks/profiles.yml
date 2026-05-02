@@ -6,28 +6,31 @@ adventureworks:
       authentication: cli
       method: livy
       livy_mode: local
-      session_id_file: /workspaces/spark-sandbox/projects/spark-dbt/livy-session-id.txt
+      session_id_file: /workspaces/spark-sandbox-1/projects/spark-dbt/livy-session-id.txt
       connect_retries: 25
       connect_timeout: 10
       lakehouse: dbt_adventureworks_dwh
       schema: dbt_adventureworks_dwh
-      threads: 12
+      threads: 1
       type: fabricspark
       retry_all: true
       spark_config:
         name: dbt-adventureworks
+        conf:
+          spark.driver.memory: 2g
+          spark.executor.memory: 2g
 
     # Local dbt client + Fabric spark server
     local-fabric:
       authentication: cli
       method: livy
       livy_mode: fabric
-      session_id_file: /workspaces/spark-sandbox/projects/spark-dbt/livy-session-id.txt
+      session_id_file: /workspaces/spark-sandbox-1/projects/spark-dbt/livy-session-id.txt
       connect_retries: 25
       connect_timeout: 10
       endpoint: https://api.fabric.microsoft.com/v1
-      workspaceid: 3ea60ae5-e979-4d31-a317-66491ab497fb
-      lakehouseid: 35800137-d4ac-4f28-8d63-84040cc83f21
+      workspaceid: d8c8474a-83fe-4b58-87ed-38968c20724e
+      lakehouseid: 6bd028b6-9c27-470d-a104-948ad419e965
       lakehouse: dbt_adventureworks_dwh
       schema: dbt_adventureworks_dwh
       threads: 12
@@ -47,8 +50,8 @@ adventureworks:
       connect_retries: 1
       connect_timeout: 60
       endpoint: https://api.fabric.microsoft.com/v1
-      workspaceid: 3ea60ae5-e979-4d31-a317-66491ab497fb
-      lakehouseid: 35800137-d4ac-4f28-8d63-84040cc83f21
+      workspaceid: d8c8474a-83fe-4b58-87ed-38968c20724e
+      lakehouseid: 6bd028b6-9c27-470d-a104-948ad419e965
       lakehouse: dbt_adventureworks_dwh
       schema: dbt_adventureworks_dwh
       threads: 12

@@ -6,28 +6,31 @@ jaffle_shop:
       authentication: cli
       method: livy
       livy_mode: local
-      session_id_file: /workspaces/spark-sandbox/projects/spark-dbt/livy-session-id.txt
+      session_id_file: /workspaces/spark-sandbox-1/projects/spark-dbt/livy-session-id.txt
       connect_retries: 25
       connect_timeout: 10
       lakehouse: dbt_jaffle_shop_dwh
       schema: dbt_jaffle_shop_dwh
-      threads: 12
+      threads: 1
       type: fabricspark
       retry_all: true
       spark_config:
         name: dbt-jaffle-shop
+        conf:
+          spark.driver.memory: 2g
+          spark.executor.memory: 2g
 
     # Local dbt client + Fabric spark server
     local-fabric:
       authentication: cli
       method: livy
       livy_mode: fabric
-      session_id_file: /workspaces/spark-sandbox/projects/spark-dbt/livy-session-id.txt
+      session_id_file: /workspaces/spark-sandbox-1/projects/spark-dbt/livy-session-id.txt
       connect_retries: 25
       connect_timeout: 10
       endpoint: https://api.fabric.microsoft.com/v1
-      workspaceid: 3ea60ae5-e979-4d31-a317-66491ab497fb
-      lakehouseid: a1340f32-34c8-494a-9628-8c5d5f03f284
+      workspaceid: d8c8474a-83fe-4b58-87ed-38968c20724e
+      lakehouseid: e0f23b4f-cd12-4f7b-b98b-d5f0eabfe6d2
       lakehouse: dbt_jaffle_shop_dwh
       schema: dbt_jaffle_shop_dwh
       threads: 12
@@ -36,7 +39,7 @@ jaffle_shop:
       spark_config:
         name: dbt-jaffle-shop
         conf:
-          spark.jars: "abfss://{{ env_var('FABRIC_WORKSPACE_ID', '3ea60ae5-e979-4d31-a317-66491ab497fb') }}@msit-onelake.dfs.fabric.microsoft.com/{{ env_var('FABRIC_LAKEHOUSE_ID', 'a1340f32-34c8-494a-9628-8c5d5f03f284') }}/Files/onelake/jars/commonExecutor.jar"
+          spark.jars: "abfss://{{ env_var('FABRIC_WORKSPACE_ID', 'd8c8474a-83fe-4b58-87ed-38968c20724e') }}@msit-onelake.dfs.fabric.microsoft.com/{{ env_var('FABRIC_LAKEHOUSE_ID', 'e0f23b4f-cd12-4f7b-b98b-d5f0eabfe6d2') }}/Files/onelake/jars/commonExecutor.jar"
           spark.fabric.environmentDetails: '{"id": "{{ env_var(''FABRIC_ENVIRONMENT_ID'', ''f704ad90-bc71-447f-abb7-69a0716a00d2'') }}"}'
 
     # Fabric dbt client + Fabric spark server
@@ -48,8 +51,8 @@ jaffle_shop:
       connect_retries: 1
       connect_timeout: 60
       endpoint: https://api.fabric.microsoft.com/v1
-      workspaceid: 3ea60ae5-e979-4d31-a317-66491ab497fb
-      lakehouseid: a1340f32-34c8-494a-9628-8c5d5f03f284
+      workspaceid: d8c8474a-83fe-4b58-87ed-38968c20724e
+      lakehouseid: e0f23b4f-cd12-4f7b-b98b-d5f0eabfe6d2
       lakehouse: dbt_jaffle_shop_dwh
       schema: dbt_jaffle_shop_dwh
       threads: 12
@@ -58,5 +61,5 @@ jaffle_shop:
       spark_config:
         name: dbt-jaffle-shop
         conf:
-          spark.jars: "abfss://{{ env_var('FABRIC_WORKSPACE_ID', '3ea60ae5-e979-4d31-a317-66491ab497fb') }}@msit-onelake.dfs.fabric.microsoft.com/{{ env_var('FABRIC_LAKEHOUSE_ID', 'a1340f32-34c8-494a-9628-8c5d5f03f284') }}/Files/onelake/jars/commonExecutor.jar"
+          spark.jars: "abfss://{{ env_var('FABRIC_WORKSPACE_ID', 'd8c8474a-83fe-4b58-87ed-38968c20724e') }}@msit-onelake.dfs.fabric.microsoft.com/{{ env_var('FABRIC_LAKEHOUSE_ID', 'e0f23b4f-cd12-4f7b-b98b-d5f0eabfe6d2') }}/Files/onelake/jars/commonExecutor.jar"
           spark.fabric.environmentDetails: '{"id": "{{ env_var(''FABRIC_ENVIRONMENT_ID'', ''f704ad90-bc71-447f-abb7-69a0716a00d2'') }}"}'
